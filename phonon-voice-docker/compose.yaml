@@ -1,0 +1,16 @@
+services:
+  phonon:
+    image: "${PTTS_IMAGE:-ghcr.io/gradium-ai/ptts-openai-server:0.8.0}"
+    ports:
+      - "127.0.0.1:${PHONON_PORT:-8880}:8880"
+    environment:
+      PTTS_LANG: "${PTTS_LANG:-en}"
+      PTTS_MODEL: "${PTTS_MODEL:-}"
+      PTTS_QUANT: q8
+      HF_HOME: /home/phonon/.cache/huggingface
+      HF_TOKEN:
+    volumes:
+      - model-cache:/home/phonon/.cache/huggingface
+
+volumes:
+  model-cache:
